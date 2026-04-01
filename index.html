@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Góc Tỏa Sáng - Bứt phá kỹ năng nói cùng AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            color: #2d3748;
+        }
+
+        /* Header với đăng nhập */
+        .top-bar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 1.8em;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-area {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .login-area select, .login-area button {
+            padding: 10px 20px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .login-area button {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+
+        .login-area button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(245,158,11,0.3);
+        }
+
+        .user-greeting {
+            font-weight: bold;
+            color: #f59e0b;
+        }
+
+        /* Container chính */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Banner cảm hứng */
+        .inspire-banner {
+            background: linear-gradient(135deg, #fef3c7, #fed7aa);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .inspire-banner p {
+            font-size: 1.5em;
+            font-weight: 500;
+            color: #92400e;
+            font-style: italic;
+        }
+
+        .web-purpose {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #b45309;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        /* 3 mục chính */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            color: #f59e0b;
+        }
+
+        .feature-card p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* Món quà chăm (điểm danh) */
+        .gift-section {
+            background: linear-gradient(135deg, #d4fc79, #96e6a1);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .gift-text h3 {
+            font-size: 1.5em;
+            color: #2d6a4f;
+            margin-bottom: 10px;
+        }
+
+        .gift-text p {
+            color: #1e4a3a;
+            font-style: italic;
+        }
+
+        .checkin-btn {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkin-btn:hover {
+            background: #1e4a3a;
+            transform: scale(1.05);
+        }
+
+        /* Gợi ý topic & cơ hội phát triển */
+        .topics-opportunities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .section-card h3 {
+            font-size: 1.4em;
+            color: #f59e0b;
+            margin-bottom: 20px;
+            border-left: 5px solid #f59e0b;
+            padding-left: 15px;
+        }
+
+        .topic-list, .opportunity-list {
+            list-style: none;
+        }
+
+        .topic-list li, .opportunity-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topic-list li:before, .opportunity-list li:before {
+            content: "💡";
+        }
+
+        .video-links {
+            margin-top: 20px;
+        }
+
+        .video-links a {
+            display: inline-block;
+            margin: 8px 10px 0 0;
+            padding: 8px 16px;
+            background: #fee2e2;
+            color: #dc2626;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .video-links a:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        /* Sân khấu ảo - Đăng bài */
+        .stage-section {
+            background: linear-gradient(135deg, #fef9e6, #fff3e0);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stage-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .stage-header h3 {
+            font-size: 1.8em;
+            color: #f59e0b;
+        }
+
+        .post-area {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .post-area textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px solid #fed7aa;
+            font-size: 1em;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .post-area button {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .praise-message {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e6f7e6;
+            border-radius: 16px;
+            color: #2d6a4f;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* AI Chat Popup */
+        .chat-popup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 380px;
+            max-width: calc(100% - 40px);
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .chat-popup.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            height: 350px;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f7fafc;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 10px;
+            gap: 8px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chat-input-area button {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+
+        .chat-open-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 15px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .message {
+            margin-bottom: 12px;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .user .message-content {
+            background: #f59e0b;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .inspire-banner p {
+                font-size: 1.2em;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo">
+            <h1>✨ Góc Tỏa Sáng ✨</h1>
+        </div>
+        <div class="login-area" id="loginArea">
+            <select id="roleSelect">
+                <option value="student">Học sinh</option>
+                <option value="teacher">Giáo viên</option>
+                <option value="other">Khác</option>
+            </select>
+            <button id="loginBtn">🔐 Đăng nhập</button>
+            <span id="userGreeting" class="user-greeting"></span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Banner cảm hứng -->
+        <div class="inspire-banner">
+            <p>✨ "Không cần hoàn hảo ngay từ đầu, chỉ cần bạn dám bắt đầu. Ở đây, mọi nỗ lực của bạn đều được trân trọng." ✨</p>
+            <div class="web-purpose">
+                🌟 Nền tảng giúp bạn bứt phá kỹ năng nói và tư duy sắc bén cùng AI. Tại đây, bạn có thể thỏa sức thể hiện cá tính qua từng video, đập tan rào cản tự ti để kết nối cùng cộng đồng đam mê học hỏi. Hãy để tiếng nói của bạn trở thành sức mạnh truyền cảm hứng mỗi ngày!
+            </div>
+        </div>
+
+        <!-- 3 mục chính -->
+        <div class="features-grid">
+            <div class="feature-card" id="aiChatCard">
+                <div class="feature-icon">🎙️🤖</div>
+                <h3>Luyện nói cùng AI</h3>
+                <p>Một nền tảng trò chuyện cùng AI giúp bạn luyện nói lưu loát, nâng cao tiếng Anh, rèn kỹ năng tranh biện, mở rộng tư duy và thoải mái hỏi mọi điều — luôn nhận được câu trả lời chi tiết, rõ ràng và hữu ích.</p>
+            </div>
+            <div class="feature-card" id="stageCard">
+                <div class="feature-icon">🎭✨</div>
+                <h3>Sân khấu ảo</h3>
+                <p>Hãy thỏa sức thể hiện bản thân tại sân khấu ảo này. Đăng bài nói, chia sẻ video, nhận phản hồi tích cực và lan tỏa cảm hứng!</p>
+            </div>
+            <div class="feature-card" id="topicCard">
+                <div class="feature-icon">💡🚀</div>
+                <h3>Gợi ý chủ đề nói & Cơ hội phát triển</h3>
+                <p>Khám phá những chủ đề thú vị, rèn tư duy phản biện và nắm bắt cơ hội phát triển bản thân.</p>
+            </div>
+        </div>
+
+        <!-- Món quà chăm (Điểm danh) -->
+        <div class="gift-section" id="giftSection">
+            <div class="gift-text">
+                <h3>🎁 Món quà chăm 🎁</h3>
+                <p>"Mỗi ngày 1 chút, và rồi bạn sẽ không ngờ mình đã đi xa đến đâu. Cố gắng lên nhé!"</p>
+            </div>
+            <button class="checkin-btn" id="checkinBtn">📅 Điểm danh nhận thưởng</button>
+        </div>
+
+        <!-- Sân khấu ảo - Đăng bài -->
+        <div class="stage-section" id="postSection">
+            <div class="stage-header">
+                <h3>🎭 Sân khấu ảo - Đăng bài nói 🎭</h3>
+                <p>Hãy thỏa sức thể hiện bản thân tại sân khấu ảo này</p>
+            </div>
+            <div class="post-area">
+                <textarea id="postContent" rows="4" placeholder="Chia sẻ bài nói, video, hoặc cảm nghĩ của bạn..."></textarea>
+                <button id="submitPostBtn">📤 Đăng bài</button>
+            </div>
+            <div id="praiseMessage" class="praise-message" style="display: none;"></div>
+        </div>
+
+        <!-- Gợi ý topic & cơ hội phát triển -->
+        <div class="topics-opportunities">
+            <div class="section-card">
+                <h3>💬 Chủ đề nói thú vị</h3>
+                <ul class="topic-list">
+                    <li>Điểm số có thực sự phản ánh năng lực của học sinh không?</li>
+                    <li>AI có đang giúp con người tiến bộ hay khiến con người phụ thuộc?</li>
+                    <li>Mạng xã hội mang lại nhiều lợi ích hay tác hại hơn?</li>
+                    <li>Có nên bỏ bài tập về nhà để giảm áp lực cho học sinh?</li>
+                    <li>Thành công đến từ nỗ lực hay từ may mắn là chính?</li>
+                    <li>Nên học theo đam mê hay chọn ngành “an toàn” cho tương lai?</li>
+                    <li>Trí thông minh quan trọng hơn hay sự chăm chỉ quan trọng hơn?</li>
+                    <li>Giới trẻ ngày nay có đang sống quá vội vàng không?</li>
+                    <li>Vì sao chúng ta cần học lịch sử?</li>
+                    <li>Bạn đang đi học vì điều gì?</li>
+                </ul>
+                <div class="video-links">
+                    <strong>📺 Hướng dẫn phong thái khi nói:</strong><br>
+                    <a href="https://youtu.be/034ICVi8iJA?si=JUUFS1ta_ENJJxag" target="_blank">🎬 Phong thái tự tin 1</a>
+                    <a href="https://youtu.be/0DAG8ECDTvw?si=bqlmeIDAri9v6fc9" target="_blank">🎬 Phong thái tự tin 2</a>
+                    <a href="https://youtu.be/xPY9EHVp_1E?si=2Ag-MykmUjtAZe4r" target="_blank">🎬 Phong thái tự tin 3</a>
+                </div>
+            </div>
+            <div class="section-card">
+                <h3>🚀 Cơ hội phát triển kỹ năng</h3>
+                <ul class="opportunity-list">
+                    <li>Tổ chức các buổi thuyết trình về 1 chủ đề, 1 dự án trong club</li>
+                    <li>Mở các cuộc tranh biện với bạn bè, lớp học</li>
+                    <li>Chủ động tham gia những cuộc thi, hoạt động</li>
+                    <li>Dạy lại cho bạn bè, người thân kĩ năng mình học được</li>
+                </ul>
+                <p style="margin-top: 15px; background: #fff3e0; padding: 12px; border-radius: 16px;">
+                    🌟 <strong>Lời nhắn:</strong> Hãy chủ động tạo ra cơ hội nói trước đám đông! Giáo viên sẽ luôn đồng hành và hỗ trợ bạn trên hành trình này.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Popup -->
+    <button class="chat-open-btn" id="chatOpenBtn">💬 Luyện nói cùng AI</button>
+    <div class="chat-popup" id="chatPopup">
+        <div class="chat-header">
+            <span>🎙️ AI Luyện nói - Góc Tỏa Sáng</span>
+            <button id="closeChatBtn" style="background: none; border: none; color: white; font-size: 1.5em; cursor: pointer;">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">Xin chào! Tôi là AI đồng hành. Hãy luyện nói, tranh biện hoặc hỏi bất cứ điều gì bạn muốn nhé! 🎤</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Nhập câu hỏi hoặc nội dung bạn muốn nói...">
+            <button id="sendChatBtn">Gửi</button>
+        </div>
+    </div>
+
+    <script>
+        // State quản lý
+        let isLoggedIn = false;
+        let currentUser = "";
+        let checkinStreak = 0;
+        let lastCheckinDate = null;
+        let postCount = 0;
+
+        // Lời khen động viên
+        const praiseMessages = [
+            "Bạn đã làm rất tốt rồi! Mỗi lần bạn lên tiếng là một lần bạn tiến bộ hơn – cứ tự tin tiếp tục nhé, bạn đang đi đúng hướng đó!",
+            "Sự chăm chỉ của bạn đang thật sự được đền đáp – kỹ năng nói của bạn tiến bộ rõ rệt và ngày càng tự tin hơn!",
+            "Mỗi lần bạn luyện tập, mình đều thấy bạn nói tốt hơn một chút – sự cố gắng của bạn đang tỏa sáng rồi đó!",
+            "Bạn đang đi đúng hướng! Sự kiên trì của bạn giúp giọng nói trở nên rõ ràng và đầy tự tin hơn từng ngày.",
+            "Bạn không chỉ cố gắng, bạn còn đang trưởng thành – cách bạn thể hiện ngày càng tự nhiên và cuốn hút.",
+            "Có thể bạn không nhận ra, nhưng sự tự tin trong bạn đang lớn lên rất rõ qua từng lần bạn cất tiếng nói.",
+            "Bạn đang làm rất tốt! Sự nỗ lực của bạn đang biến thành sự tự tin mà ai cũng có thể cảm nhận được.",
+            "Càng luyện tập, bạn càng tiến bộ – giọng nói của bạn giờ đây đã vững vàng và tự tin hơn nhiều rồi!",
+            "Sự chăm chỉ của bạn đang tạo nên khác biệt – bạn nói ngày càng lưu loát và tự nhiên hơn.",
+            "Bạn đang dần trở thành phiên bản tốt hơn của chính mình – tự tin hơn, rõ ràng hơn và mạnh mẽ hơn trong cách thể hiện.",
+            "Đừng dừng lại nhé! Những gì bạn đang làm thật sự hiệu quả – sự tự tin và kỹ năng của bạn đang cùng nhau phát triển từng ngày."
+        ];
+
+        const warningMessages = [
+            "Mình biết bạn có thể làm tốt hơn, nhưng lần này có vẻ bạn chưa thực sự cố gắng hết sức.",
+            "Bạn đang chững lại rồi… có lẽ bạn cần tập trung và nghiêm túc hơn với việc luyện tập.",
+            "Có cảm giác như bạn đang bỏ lỡ cơ hội tiến bộ, dù bạn hoàn toàn có khả năng làm tốt hơn.",
+            "Sự tự tin của bạn chưa thực sự rõ ràng – bạn cần dành nhiều thời gian luyện tập hơn.",
+            "Mình hơi thất vọng vì bạn chưa tận dụng hết tiềm năng của mình trong lần này."
+        ];
+
+        // Kiểm tra lâu ngày không vào (demo: dùng localStorage)
+        function checkLongAbsence() {
+            const lastVisit = localStorage.getItem('lastVisit');
+            const now = new Date().toDateString();
+            if (lastVisit && lastVisit !== now) {
+                const lastDate = new Date(lastVisit);
+                const diffDays = Math.floor((new Date() - lastDate) / (1000 * 60 * 60 * 24));
+                if (diffDays > 7) {
+                    const randomWarning = warningMessages[Math.floor(Math.random() * warningMessages.length)];
+                    alert(`⚠️ Thông báo từ Góc Tỏa Sáng:\n${randomWarning}`);
+                }
+            }
+            localStorage.setItem('lastVisit', now);
+        }
+
+        // Hiển thị lời khen ngẫu nhiên
+        function showRandomPraise() {
+            const praise = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
+            const praiseDiv = document.getElementById('praiseMessage');
+            praiseDiv.textContent = praise;
+            praiseDiv.style.display = 'block';
+            setTimeout(() => {
+                praiseDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Xử lý đăng nhập
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const role = document.getElementById('roleSelect').value;
+            let name = "";
+            if (role === 'student') name = "Học sinh";
+            else if (role === 'teacher') name = "Giáo viên";
+            else name = "Thành viên";
+            currentUser = name;
+            isLoggedIn = true;
+            document.getElementById('userGreeting').innerHTML = `👋 Xin chào, ${currentUser}!`;
+            document.getElementById('loginBtn').style.display = 'none';
+            document.getElementById('roleSelect').style.display = 'none';
+            alert(`Đăng nhập thành công! Chào mừng bạn đến với Góc Tỏa Sáng.`);
+        });
+
+        // Điểm danh
+        document.getElementById('checkinBtn').addEventListener('click', () => {
+            if (!isLoggedIn) {
+                alert("Vui lòng đăng nhập để điểm danh nhận thưởng!");
+                return;
+            }
+            const today = new Date().toDateString();
+            if (lastCheckinDate === today) {
+                alert("Bạn đã điểm danh hôm nay rồi! Ngày mai quay lại nhé 🎁");
+                return;
+            }
+            lastCheckinDate = today;
+            checkinStreak++;
+            alert(`🎉 Điểm danh thành công! Bạn đã có ${checkinStreak} ngày liên tiếp. Món quà chăm chỉ đang chờ bạn!`);
+            showRandomPraise();
+        });
+
+        // Đăng bài sân khấu ảo
+        document.getElementById('submitPostBtn').addEventListener('click', () => {
+            if (!isLoggedIn) {
+                alert("Vui lòng đăng nhập để đăng bài!");
+                return;
+            }
+            const content = document.getElementById('postContent').value.trim();
+            if (!content) {
+                alert("Hãy nhập nội dung bài nói của bạn!");
+                return;
+            }
+            postCount++;
+            alert(`✅ Đăng bài thành công! Bài nói #${postCount} của bạn đã được gửi lên sân khấu ảo.`);
+            document.getElementById('postContent').value = "";
+            showRandomPraise();
+        });
+
+        // AI Chat
+        const chatPopup = document.getElementById('chatPopup');
+        const chatOpenBtn = document.getElementById('chatOpenBtn');
+        const closeChatBtn = document.getElementById('closeChatBtn');
+        const chatInput = document.getElementById('chatInput');
+        const sendChatBtn = document.getElementById('sendChatBtn');
+        const chatMessages = document.getElementById('chatMessages');
+
+        chatOpenBtn.addEventListener('click', () => {
+            chatPopup.classList.add('active');
+            chatOpenBtn.style.display = 'none';
+        });
+        closeChatBtn.addEventListener('click', () => {
+            chatPopup.classList.remove('active');
+            chatOpenBtn.style.display = 'block';
+        });
+
+        function addMessage(text, isUser) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            msgDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getAIResponse(question) {
+            const q = question.toLowerCase();
+            if (q.includes('cảm ơn')) return "Rất vui được đồng hành cùng bạn! Hãy luôn tự tin nhé! 💪";
+            if (q.includes('luyện nói') || q.includes('cách nói')) {
+                return "Để luyện nói hiệu quả, bạn hãy tập nói trước gương, thu âm lại và nghe để cải thiện. Bạn cũng có thể thử các chủ đề trong danh sách gợi ý nhé! 🎤";
+            }
+            if (q.includes('tự tin')) {
+                return "Tự tin đến từ việc luyện tập mỗi ngày! Hãy bắt đầu với những câu nói ngắn, sau đó dần dần nâng độ khó. Bạn làm được mà! 🌟";
+            }
+            return `Cảm ơn bạn đã chia sẻ! "${question}" là một chủ đề thú vị. Hãy thử trình bày trước gương hoặc ghi âm lại để luyện tập nhé. Mình luôn sẵn sàng đồng hành cùng bạn! 🎙️`;
+        }
+
+        function handleUserMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage(text, true);
+            chatInput.value = "";
+            setTimeout(() => {
+                const reply = getAIResponse(text);
+                addMessage(reply, false);
+            }, 500);
+        }
+
+        sendChatBtn.addEventListener('click', handleUserMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleUserMessage();
+        });
+
+        // Hiệu ứng click vào các card
+        document.getElementById('aiChatCard').addEventListener('click', () => {
+            chatOpenBtn.click();
+        });
+        document.getElementById('stageCard').addEventListener('click', () => {
+            document.getElementById('postSection').scrollIntoView({ behavior: 'smooth' });
+        });
+        document.getElementById('topicCard').addEventListener('click', () => {
+            document.querySelector('.topics-opportunities').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Khởi tạo
+        checkLongAbsence();
+        setInterval(() => {
+            // Giả lập thông báo động viên nếu đã đăng nhập và có hoạt động
+        }, 30000);
+    </script>
+</body>
+</html>
